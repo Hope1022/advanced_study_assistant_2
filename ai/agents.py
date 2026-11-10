@@ -9,7 +9,7 @@ from langgraph.graph import StateGraph, END
 from langchain_core.messages import HumanMessage, SystemMessage
 #from ai.tools import curriculum_tool,web_search_tool,exercise_tool  
 # from typing import TypedDict
-from ai.nodes import curriculum_node, web_search_node,exercise_node,router_node,decide_route
+from ai.nodes import curriculum_node, web_search_node,exercise_node,router_node,decide_route,unrelated_topic
 from ai.state import AgentState
 
 
@@ -26,7 +26,7 @@ def build_graph():
     graph.add_node("curriculum_node", curriculum_node)
     graph.add_node("web_search_node", web_search_node)
     graph.add_node("exercise_node",   exercise_node)
-    
+    graph.add_node("unrelated_topic",unrelated_topic)
     graph.set_entry_point("router")
 
     graph.add_conditional_edges(
@@ -36,6 +36,7 @@ def build_graph():
             "curriculum_function": "curriculum_node",
             "web_search_function": "web_search_node",
             "exercise_function":   "exercise_node",
+            "unrelated_topic_function": "unrelated_topic"
             
         }
     )
@@ -43,6 +44,8 @@ def build_graph():
     graph.add_edge("curriculum_node", END)
     graph.add_edge("web_search_node", END)
     graph.add_edge("exercise_node",   END)
+    graph.add_edge("unrelated_topic",   END)
+    
     # graph.add_edge("fallback_node",   END)
 
     return graph.compile()
@@ -66,6 +69,7 @@ async def run_agent(
         "curriculum_node": "Fetching chunks...",
         "web_search_node": "Searching the web...",
         "exercise_node": "Preparing exercises...",
+        "unrelated_topic": "Checking topic...",
     }
 
     async for event in agent.astream_events(inputs, version="v2"):
@@ -106,6 +110,7 @@ async def run_agent(
             "curriculum_node",
             "web_search_node",
             "exercise_node",
+            "unrelated_topic",
         }:
             output = event["data"].get("output")
             if isinstance(output, dict):

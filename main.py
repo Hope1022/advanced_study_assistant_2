@@ -111,7 +111,12 @@ import sys
 import os
 from dotenv import load_dotenv
 from routers.ai_conversation import router as conversation_router
+from limiter import limiter
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 load_dotenv()
+
 
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "ai"))
@@ -124,6 +129,9 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Student Assistant",
     swagger_ui_parameters={"persistAuthorization": True},
                            lifespan=lifespan)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
 app.include_router(auth_router)
 app.include_router(conversation_router)
 

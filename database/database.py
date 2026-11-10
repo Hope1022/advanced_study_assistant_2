@@ -52,6 +52,7 @@ async def get_authenticated_db(
 async def init_db():
     async with admin_pool.acquire() as conn:
         # create users table
+        #await conn.execute("""DROP TABLE IF EXISTS messages, conversations, sessions CASCADE;""")
         await conn.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 id              SERIAL PRIMARY KEY,
@@ -63,9 +64,13 @@ async def init_db():
                 is_verified     BOOLEAN NOT NULL DEFAULT FALSE,
                 created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                 updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-                last_login      TIMESTAMPTZ
+                last_login      TIMESTAMPTZ,
+                failed_login_attempts INT DEFAULT 0 NOT NULL,
+                locked_until TIMESTAMPTZ DEFAULT NULL
             )
         """)
+        await conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);""")
         await conn.execute("""
             CREATE TABLE IF NOT EXISTS sessions (
                 id              SERIAL PRIMARY KEY,

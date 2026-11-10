@@ -44,6 +44,10 @@ BadRequestException = HTTPException(
     detail="Invalid request.",
 )
 
+# TooManyRequestException = HTTPException(
+#         status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+#         detail=f"Account temporarily locked due to multiple failed attempts. Try again in {remaining_minutes} minute(s)."
+#     )
 
 # AlreadyMemberException = HTTPException(
 #     status_code=status.HTTP_409_CONFLICT,
