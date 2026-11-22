@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biology Tutor — Grade 9</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -527,13 +527,422 @@
             .chat { padding: 18px 14px; }
             .input-area { padding: 12px; }
         }
+
+        :root {
+            color-scheme: dark;
+            --green-deep: #10152b;
+            --green-mid: #1d2850;
+            --green-light: #68e1ff;
+            --green-pale: #a9edff;
+            --white: #f3f6ff;
+            --grey-soft: #11182c;
+            --grey-border: rgba(157, 181, 255, 0.16);
+            --text-dark: #e7ecff;
+            --text-muted: #9aa8ca;
+            --cyan: #68e1ff;
+            --violet: #9c8bff;
+        }
+
+        [hidden] { display: none !important; }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
+            padding: 24px;
+            isolation: isolate;
+            color: var(--text-dark);
+            background:
+                radial-gradient(ellipse at 50% 110%, rgba(31, 54, 116, 0.38), transparent 54%),
+                linear-gradient(145deg, #080b17 0%, #0b1020 48%, #10152b 100%);
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+        }
+
+        body::before,
+        body::after {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            content: "";
+        }
+
+        body::before {
+            inset: -50%;
+            opacity: 0.72;
+            background-image:
+                radial-gradient(1px 1px at 12% 18%, #d7edff 98%, transparent),
+                radial-gradient(1px 1px at 72% 32%, #fff 98%, transparent),
+                radial-gradient(2px 2px at 42% 76%, #a8caff 98%, transparent),
+                radial-gradient(1px 1px at 86% 82%, #fff 98%, transparent),
+                radial-gradient(1px 1px at 24% 58%, #b8eaff 98%, transparent),
+                radial-gradient(1px 1px at 58% 12%, #fff 98%, transparent);
+            background-size: 290px 260px, 370px 330px, 430px 390px, 310px 360px, 390px 290px, 340px 410px;
+            animation: starDrift 72s linear infinite;
+        }
+
+        body::after {
+            top: -34%;
+            right: -14%;
+            width: min(74vw, 880px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(104, 225, 255, 0.09);
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 50% 50%, transparent 45%, rgba(104, 225, 255, 0.035) 45.2%, transparent 45.5%),
+                radial-gradient(circle at 50% 50%, transparent 63%, rgba(156, 139, 255, 0.06) 63.2%, transparent 63.5%);
+            box-shadow: inset 0 0 100px rgba(104, 225, 255, 0.035), 0 0 90px rgba(72, 92, 190, 0.08);
+            animation: orbitFloat 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes starDrift {
+            to { transform: translate3d(80px, 55px, 0); }
+        }
+
+        @keyframes orbitFloat {
+            to { transform: translate3d(-22px, 24px, 0) rotate(7deg); }
+        }
+
+        .app {
+            position: relative;
+            width: min(1180px, 100%);
+            height: min(860px, 100%);
+            min-height: 0;
+            border: 1px solid rgba(160, 183, 255, 0.19);
+            border-radius: 22px;
+            background: rgba(12, 17, 34, 0.86);
+            box-shadow: 0 28px 100px rgba(0, 0, 0, 0.48), 0 0 70px rgba(76, 96, 201, 0.12);
+            backdrop-filter: blur(22px);
+        }
+
+        .header {
+            min-height: 76px;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--grey-border);
+            background: linear-gradient(100deg, rgba(20, 29, 57, 0.96), rgba(15, 21, 43, 0.9));
+        }
+
+        .header-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(104, 225, 255, 0.38);
+            border-radius: 13px;
+            color: var(--cyan);
+            background: linear-gradient(145deg, rgba(104, 225, 255, 0.15), rgba(156, 139, 255, 0.16));
+            box-shadow: 0 0 24px rgba(104, 225, 255, 0.12);
+            font-size: 21px;
+        }
+
+        .header-text h1 {
+            color: #f4f6ff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            letter-spacing: 0.02em;
+        }
+
+        .header-text p {
+            color: #9aa8ca;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+        }
+
+        .status-dot {
+            position: relative;
+            width: 7px;
+            height: 7px;
+            margin-left: auto;
+            background: #68e1ff;
+            box-shadow: 0 0 12px rgba(104, 225, 255, 0.8), 0 0 0 4px rgba(104, 225, 255, 0.1);
+        }
+
+        .status-dot::after {
+            position: absolute;
+            right: 16px;
+            width: 90px;
+            color: #91a1c8;
+            content: "SYSTEM ONLINE";
+            font: 9px 'Space Grotesk', sans-serif;
+            letter-spacing: 0.12em;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .account-controls { margin-left: 18px; }
+        .account-email { color: #aeb9d6; }
+
+        .logout-btn {
+            border-color: rgba(157, 181, 255, 0.25);
+            color: #dce5ff;
+        }
+
+        .logout-btn:hover { background: rgba(157, 181, 255, 0.1); }
+
+        .auth-view { padding: 38px 24px; }
+
+        .auth-content {
+            max-width: 410px;
+            padding: 32px;
+            border: 1px solid rgba(157, 181, 255, 0.18);
+            border-radius: 18px;
+            background: linear-gradient(155deg, rgba(22, 30, 58, 0.82), rgba(13, 19, 39, 0.88));
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.24);
+        }
+
+        .auth-eyebrow {
+            color: var(--cyan);
+            font-size: 10px;
+            letter-spacing: 0.18em;
+        }
+
+        .auth-content h2 {
+            color: #f2f5ff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(25px, 4vw, 31px);
+            letter-spacing: -0.035em;
+        }
+
+        .auth-copy {
+            color: #9ca9c8;
+            font-size: 13px;
+        }
+
+        .auth-mode {
+            border-color: rgba(157, 181, 255, 0.14);
+            border-radius: 9px;
+            background: rgba(7, 11, 25, 0.55);
+        }
+
+        .auth-mode button { color: #9ca9c8; }
+        .auth-mode button[aria-selected="true"] {
+            color: #e8f4ff;
+            background: linear-gradient(135deg, rgba(104, 225, 255, 0.15), rgba(156, 139, 255, 0.13));
+            box-shadow: inset 0 0 0 1px rgba(104, 225, 255, 0.2);
+        }
+
+        .auth-form label {
+            color: #cbd4ec;
+            font-size: 12px;
+        }
+
+        .auth-form input {
+            min-height: 46px;
+            border-color: rgba(157, 181, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(5, 9, 22, 0.55);
+            color: #f1f5ff;
+            font: 14px 'Inter', sans-serif;
+        }
+
+        .auth-form input:focus {
+            border-color: rgba(104, 225, 255, 0.7);
+            box-shadow: 0 0 0 3px rgba(104, 225, 255, 0.09);
+        }
+
+        .auth-form input::placeholder { color: #7886a9; }
+
+        .auth-submit,
+        .new-chat-btn {
+            background: linear-gradient(105deg, #42c8eb, #7a8cff);
+            color: #07101f;
+            font-weight: 700;
+            box-shadow: 0 5px 22px rgba(91, 178, 255, 0.2);
+        }
+
+        .auth-submit:hover,
+        .new-chat-btn:hover { background: linear-gradient(105deg, #6bdef5, #9b9eff); }
+
+        .auth-message { color: #ff9aaf; }
+
+        .conversation-sidebar {
+            border-right-color: var(--grey-border);
+            background: rgba(9, 14, 29, 0.7);
+        }
+
+        .sidebar-heading { border-bottom-color: var(--grey-border); }
+        .sidebar-heading h2 {
+            color: #e4eaff;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        .new-chat-btn {
+            height: 34px;
+            border-radius: 8px;
+            font-size: 11px;
+        }
+
+        .new-chat-btn svg { stroke: currentColor; }
+
+        .conversation-select,
+        .conversation-delete { color: #b7c2df; }
+
+        .conversation-select:hover,
+        .conversation-select[aria-current="true"] {
+            color: #eaf5ff;
+            background: rgba(104, 225, 255, 0.1);
+        }
+
+        .conversation-delete:hover {
+            color: #ff9aaf;
+            background: rgba(255, 117, 153, 0.1);
+        }
+
+        .conversation-empty { color: #8997b8; }
+
+        .chat {
+            gap: 20px;
+            padding: 30px clamp(18px, 5vw, 58px);
+        }
+
+        .chat::-webkit-scrollbar-thumb { background: rgba(157, 181, 255, 0.3); }
+
+        .welcome {
+            align-self: center;
+            max-width: 470px;
+            margin: auto;
+            padding: 36px 28px;
+            border: 1px solid rgba(157, 181, 255, 0.14);
+            border-radius: 18px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(104, 225, 255, 0.07), transparent 65%), rgba(15, 22, 43, 0.58);
+        }
+
+        .welcome-leaf {
+            color: var(--cyan);
+            filter: drop-shadow(0 0 18px rgba(104, 225, 255, 0.55));
+            font-size: 42px;
+        }
+
+        .welcome h2 {
+            color: #eaf0ff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+        }
+
+        .welcome p { color: #9ca9c8; }
+
+        .avatar {
+            border: 1px solid rgba(157, 181, 255, 0.18);
+            background: #151e3b;
+        }
+
+        .message.user .avatar {
+            color: var(--cyan);
+            background: rgba(104, 225, 255, 0.12);
+        }
+
+        .message.bot .avatar {
+            color: var(--cyan);
+            background: linear-gradient(145deg, #182143, #222449);
+        }
+
+        .bubble { border-radius: 16px; }
+
+        .message.user .bubble {
+            color: #07101f;
+            background: linear-gradient(120deg, #68e1ff, #9eabff);
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot .bubble {
+            color: #dbe3fa;
+            border: 1px solid rgba(157, 181, 255, 0.16);
+            border-bottom-left-radius: 5px;
+            background: rgba(23, 31, 57, 0.82);
+        }
+
+        .input-area {
+            padding: 18px clamp(16px, 4vw, 42px);
+            border-top-color: var(--grey-border);
+            background: rgba(11, 16, 32, 0.84);
+        }
+
+        input[type="text"] {
+            min-width: 0;
+            border: 1px solid rgba(157, 181, 255, 0.2);
+            border-radius: 12px;
+            color: #edf2ff;
+            background: rgba(20, 28, 52, 0.8);
+            font-family: 'Inter', sans-serif;
+        }
+
+        input[type="text"]:focus {
+            border-color: rgba(104, 225, 255, 0.62);
+            background: rgba(20, 28, 52, 0.96);
+            box-shadow: 0 0 0 3px rgba(104, 225, 255, 0.08);
+        }
+
+        input[type="text"]::placeholder { color: #8997b8; }
+
+        button {
+            background: linear-gradient(135deg, #46c9eb, #7d8fff);
+            color: #07101f;
+        }
+
+        button:hover { background: linear-gradient(135deg, #69ddf5, #9a9eff); }
+        button:disabled {
+            color: #7e8baa;
+            background: #202944;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 0; }
+            .app {
+                height: 100%;
+                min-height: 0;
+                border: 0;
+                border-radius: 0;
+            }
+            .header { padding: 13px 15px; }
+            .auth-content { padding: 26px 22px; }
+            .status-dot::after { display: none; }
+            .conversation-sidebar { background: rgba(9, 14, 29, 0.9); }
+            .workspace { min-height: 0; }
+            .chat { padding: 18px 14px; }
+            .welcome { padding: 28px 18px; }
+            .message { max-width: 94%; }
+        }
+
+        @media (max-width: 380px) {
+            .account-email { display: none; }
+            .header { gap: 9px; }
+            .header-text h1 { font-size: 14px; }
+            .header-text p { font-size: 10px; }
+        }
+
+        @media (max-height: 700px) and (min-width: 641px) {
+            body { padding: 14px; }
+            .app { height: 100%; }
+            .auth-view { padding: 12px 20px; }
+            .auth-content { padding: 20px; }
+            .auth-content h2 { font-size: 25px; }
+            .auth-copy { margin-top: 5px; }
+            .auth-mode { margin: 14px 0 12px; }
+            .auth-form { gap: 10px; }
+            .auth-form input { min-height: 40px; }
+            .auth-submit { min-height: 40px; }
+            .auth-message { min-height: 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
 <div class="app">
 
     <div class="header">
-        <div class="header-icon">🌿</div>
+        <div class="header-icon">✦</div>
         <div class="header-text">
             <h1>Biology Tutor</h1>
             <p>Grade 9 · Powered by AI</p>
@@ -589,8 +998,8 @@
         <main class="chat-panel">
             <div class="chat" id="chat">
                 <div class="welcome">
-                    <div class="welcome-leaf">🌱</div>
-                    <h2>Ready to learn</h2>
+                    <div class="welcome-leaf">✧</div>
+                    <h2>Ready for your next discovery?</h2>
                     <p>Ask any question from your Grade 9 Biology textbook and I will explain it clearly.</p>
                 </div>
             </div>

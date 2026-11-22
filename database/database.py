@@ -3,15 +3,13 @@ import asyncpg
 from dotenv import load_dotenv
 from core.dependency import get_current_user
 from fastapi import Depends
+import socket
 
 load_dotenv()
 
 ADMIN_URL = os.getenv("ADMIN_URL")
 DATABASE_URL = os.getenv("DATABASE_URL")
-if not ADMIN_URL:
-    raise RuntimeError("DATABASE_URL is not set in your .env file")
 
-# the pool — one global pool for the whole app
 pool: asyncpg.Pool = None
 admin_pool: asyncpg.Pool = None
 

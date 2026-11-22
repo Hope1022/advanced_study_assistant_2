@@ -94,8 +94,10 @@
 #         context += r["text"] + "\n\n"
 #     return context
 import os
+from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 from database.database import init_db
@@ -135,12 +137,23 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.include_router(auth_router)
 app.include_router(conversation_router)
 
+frontend_dist = Path(__file__).resolve().parent / "front-end" / "dist"
+if (frontend_dist / "assets").is_dir():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=frontend_dist / "assets"),
+        name="frontend-assets",
+    )
+
 class Query(BaseModel):
     question: str
 
 @app.get("/")
 def home():
-    return FileResponse("ui/index.html")
+    frontend_index = frontend_dist / "index.html"
+    if frontend_index.is_file():
+        return FileResponse(frontend_index)
+    return FileResponse(Path(__file__).resolve().parent / "ui" / "index.html")
 
 # @app.post("/ask")
 # def ask(query: Query):
@@ -158,4 +171,4 @@ print("Connected:", client.list_projects())
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="127.0.0.1",  port=8000)

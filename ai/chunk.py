@@ -14,6 +14,7 @@ from langchain_chroma import Chroma
 from langchain_experimental.text_splitter import SemanticChunker
 #from sentence_transformers import CrossEncoder
 from flashrank import Ranker, RerankRequest
+from ai.llm import llm
 import sys
 sys.path.insert(0, r"D:\AI engineering\AI_FOR_RURAL\G_9 biology")
 
@@ -95,8 +96,8 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 groq_api_key = os.getenv("groq_api_key")
-llm = ChatGroq(api_key=groq_api_key,
-               model="openai/gpt-oss-20b", temperature=0)
+# #llm = ChatGroq(api_key=groq_api_key,
+#                model="openai/gpt-oss-20b", temperature=0)
 prompt_web = ChatPromptTemplate.from_messages([
     ("system", """You write web search queries for a Grade 9 biology student.
 The input has a conversation summary, recent messages, and the student's latest request.

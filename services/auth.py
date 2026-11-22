@@ -25,57 +25,32 @@ async def register_user(
     db: asyncpg.Connection,
 ) -> TokenSchema:
 
-    # check if email already exists
-    # existing_user = await db.fetchrow(
-    #     "SELECT id FROM users WHERE email = $1", data.email
-    # )
-
-    # if existing_user:
-    #     raise EmailAlreadyExistsException
     password_hash = hash_password(data.password)
+
     try:
-        await db.execute(
-    """
-    INSERT INTO users (email, password_hash)
-    VALUES ($1, $2)
-    """,
-    data.email,
-    password_hash,
-)
+        new_user_id = await db.fetchval(
+            "SELECT register_user($1, $2)",
+            data.email,
+            password_hash,
+        )
     except asyncpg.UniqueViolationError:
         raise EmailAlreadyExistsException
-    new_user_id = await db.fetchval("SELECT lastval()")
-    print(f"PASSWORD-{password_hash}")
-    # insert user and get the new id back
-    # new_user = await db.fetchrow(
-    #     """
-    #     INSERT INTO users (email, password_hash)
-    #     VALUES ($1, $2)
-    #     RETURNING id
-    #     """,
-    #     data.email,
-    #     password_hash,
-    # )
 
     token_data = {"sub": str(new_user_id)}
 
-    access_token  = create_access_token(token_data)
+    access_token = create_access_token(token_data)
     refresh_token = create_refresh_token(token_data)
 
-    # insert session
     await db.execute(
-        """
-        INSERT INTO sessions (user_id, refresh_token)
-        VALUES ($1, $2)
-        """,
+        "SELECT create_session($1, $2)",
         new_user_id,
         refresh_token,
     )
 
     return {
-    "access_token": access_token,
-    "refresh_token": refresh_token,
-}
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+    }
 
 
 async def login_user(
@@ -156,13 +131,10 @@ async def login_user(
     refresh_token = create_refresh_token(token_data)
 
     await db.execute(
-        """
-        INSERT INTO sessions (user_id, refresh_token)
-        VALUES ($1, $2)
-        """,
-        user["id"],
-        refresh_token,
-    )
+    "SELECT create_session($1, $2)",
+    user["id"],
+    refresh_token,
+)
 
     return {
     "access_token": access_token,
