@@ -1,5 +1,6 @@
-from fastapi import APIRouter, Depends, status, HTTPException
+from fastapi import APIRouter, Depends, status, HTTPException,Request
 from fastapi.responses import StreamingResponse
+from limiter import limiter
 import asyncpg
 
 from database.database import get_db, get_authenticated_db
@@ -23,7 +24,9 @@ router = APIRouter(
     response_model=ConversationResponseSchema,
     status_code=status.HTTP_201_CREATED,
 )
+@limiter.limit("4/minute")
 async def create_conversation(
+    request:Request,
     data: ConversationCreateSchema,
     user_id: int = Depends(get_current_user),
     db: asyncpg.Connection = Depends(get_authenticated_db),
@@ -103,7 +106,9 @@ async def get_messages(
     "/{conversation_id}/messages",
     status_code=status.HTTP_201_CREATED,
 )
+@limiter.limit("10/minute")
 async def create_message(
+    request:Request,
     conversation_id: int,
     data: MessageCreateSchema,
     user_id: int = Depends(get_current_user),

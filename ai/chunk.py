@@ -14,6 +14,7 @@ from langchain_chroma import Chroma
 from langchain_experimental.text_splitter import SemanticChunker
 #from sentence_transformers import CrossEncoder
 from flashrank import Ranker, RerankRequest
+from ai.llm import llm
 import sys
 sys.path.insert(0, r"D:\AI engineering\AI_FOR_RURAL\G_9 biology")
 
@@ -95,13 +96,31 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 groq_api_key = os.getenv("groq_api_key")
-llm = ChatGroq(api_key=groq_api_key,
-               model="openai/gpt-oss-20b", temperature=0)
-
+# #llm = ChatGroq(api_key=groq_api_key,
+#                model="openai/gpt-oss-20b", temperature=0)
+prompt_web = ChatPromptTemplate.from_messages([
+    ("system", """You write web search queries for a Grade 9 biology student.
+The input has a conversation summary, recent messages, and the student's latest request.
+Write 3 specific search queries for the latest request.
+Replace words like "it", "that", "they" with the real topic from the conversation.
+Ignore greetings and small talk.
+Return only a numbered list, nothing else."""),
+("human", "{query}")
+])
 prompt = ChatPromptTemplate.from_messages([
     ("system", "Rewrite the user query into 3 specific sub-queries for document retrieval. Return only a numbered list, nothing else."),
     ("human", "{query}")
 ])
+def sub_querries_web(query:str):
+            chain = prompt_web | llm | StrOutputParser()
+            result = chain.invoke({"query": query})
+            #print(result)
+            lines = [line.strip() for line in result.strip().split("\n") if line.strip()]
+            sub_queries = [line.split(". ", 1)[-1].strip().strip('"') for line in lines if line[0].isdigit()]
+            #sub_queries = [line.split(". ", 1)[-1] for line in lines if line[0].isdigit()]
+            # print("RAW LLM*************:", repr(result))
+            # print("PARSED:****************", sub_queries)
+            return sub_queries
 def sub_querries(query: str):
     
         chain = prompt | llm | StrOutputParser()

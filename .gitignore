@@ -29,5 +29,7 @@ table_summaries.json
 .vscode/
 .idea/
 .DS_Store
-.DOCX
-.DOCX
+*.docx
+*.DOCX
+~$*
+*.tmp

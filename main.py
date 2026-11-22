@@ -94,8 +94,10 @@
 #         context += r["text"] + "\n\n"
 #     return context
 import os
+from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 from database.database import init_db
@@ -111,7 +113,12 @@ import sys
 import os
 from dotenv import load_dotenv
 from routers.ai_conversation import router as conversation_router
+from limiter import limiter
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 load_dotenv()
+
 
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "ai"))
@@ -124,15 +131,29 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Student Assistant",
     swagger_ui_parameters={"persistAuthorization": True},
                            lifespan=lifespan)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
 app.include_router(auth_router)
 app.include_router(conversation_router)
+
+frontend_dist = Path(__file__).resolve().parent / "front-end" / "dist"
+if (frontend_dist / "assets").is_dir():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=frontend_dist / "assets"),
+        name="frontend-assets",
+    )
 
 class Query(BaseModel):
     question: str
 
 @app.get("/")
 def home():
-    return FileResponse("ui/index.html")
+    frontend_index = frontend_dist / "index.html"
+    if frontend_index.is_file():
+        return FileResponse(frontend_index)
+    return FileResponse(Path(__file__).resolve().parent / "ui" / "index.html")
 
 # @app.post("/ask")
 # def ask(query: Query):
@@ -150,4 +171,4 @@ print("Connected:", client.list_projects())
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="127.0.0.1",  port=8000)
