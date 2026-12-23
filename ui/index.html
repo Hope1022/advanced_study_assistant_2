@@ -195,6 +195,31 @@
             border-bottom-left-radius: 4px;
             border: 1px solid var(--grey-border);
         }
+        .bubble p { margin: 0 0 8px; }
+        .bubble p:last-child { margin-bottom: 0; }
+        .bubble h1, .bubble h2, .bubble h3 {
+            margin: 12px 0 6px;
+            line-height: 1.25;
+        }
+        .bubble h1 { font-size: 18px; }
+        .bubble h2 { font-size: 16px; }
+        .bubble h3 { font-size: 15px; }
+        .bubble ul, .bubble ol { margin: 6px 0 8px; padding-left: 22px; }
+        .bubble li { margin: 3px 0; }
+        .bubble code {
+            padding: 1px 4px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.06);
+            font-family: Consolas, monospace;
+        }
+        .bubble pre {
+            margin: 8px 0;
+            padding: 10px;
+            overflow-x: auto;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.06);
+        }
+        .bubble pre code { padding: 0; background: transparent; }
 
         /* input area */
         .input-area {
@@ -928,6 +953,377 @@
             .auth-message { min-height: 16px; }
         }
 
+        .weakness-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(157, 181, 255, 0.14);
+            background: rgba(15, 21, 43, 0.62);
+        }
+
+        .weakness-toolbar-copy {
+            display: grid;
+            gap: 3px;
+        }
+
+        .weakness-toolbar-copy span {
+            color: var(--cyan);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+        }
+
+        .weakness-toolbar-copy strong {
+            color: #e7ecff;
+            font-size: 13px;
+        }
+
+        .weakness-toolbar-copy small {
+            color: #9aa8ca;
+            font-size: 11px;
+        }
+
+        .weakness-open-btn,
+        .weakness-retry-btn {
+            width: auto;
+            height: auto;
+            border: 1px solid rgba(104, 225, 255, 0.3);
+            border-radius: 9px;
+            color: #e7faff;
+            background: rgba(104, 225, 255, 0.1);
+            font: 600 12px 'Space Grotesk', sans-serif;
+        }
+
+        .weakness-open-btn {
+            flex: 0 0 auto;
+            padding: 10px 13px;
+            white-space: nowrap;
+        }
+
+        .weakness-open-btn:hover,
+        .weakness-retry-btn:hover {
+            background: rgba(104, 225, 255, 0.2);
+        }
+
+        .weakness-open-btn span {
+            margin-left: 7px;
+            color: var(--cyan);
+            font-size: 10px;
+        }
+
+        .weakness-dialog {
+            width: min(620px, calc(100vw - 28px));
+            max-width: none;
+            max-height: min(780px, calc(100dvh - 32px));
+            margin: auto;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid rgba(157, 181, 255, 0.23);
+            border-radius: 18px;
+            color: #e7ecff;
+            background: linear-gradient(155deg, #151d39, #0d1327);
+            box-shadow: 0 28px 100px rgba(0, 0, 0, 0.62);
+        }
+
+        .weakness-dialog::backdrop {
+            background: rgba(4, 7, 16, 0.76);
+            backdrop-filter: blur(7px);
+        }
+
+        .weakness-dialog-inner {
+            display: flex;
+            max-height: min(780px, calc(100dvh - 32px));
+            flex-direction: column;
+        }
+
+        .weakness-dialog-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px 24px 12px;
+        }
+
+        .weakness-eyebrow {
+            margin-bottom: 5px;
+            color: var(--cyan);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+        }
+
+        .weakness-dialog-header h2 {
+            color: #f4f6ff;
+            font: 600 21px 'Space Grotesk', sans-serif;
+        }
+
+        .weakness-intro {
+            padding: 0 24px 18px;
+            color: #9aa8ca;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .weakness-close {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            border: 1px solid rgba(157, 181, 255, 0.17);
+            border-radius: 9px;
+            color: #cbd6f3;
+            background: rgba(157, 181, 255, 0.07);
+            font-size: 21px;
+        }
+
+        .weakness-dialog-body {
+            min-height: 0;
+            overflow-y: auto;
+            padding: 0 24px 22px;
+        }
+
+        .weakness-unit-label {
+            display: grid;
+            gap: 7px;
+            color: #b6c2e0;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .weakness-unit-label select {
+            width: 100%;
+            min-height: 42px;
+            padding: 0 12px;
+            border: 1px solid rgba(157, 181, 255, 0.2);
+            border-radius: 9px;
+            color: #e7ecff;
+            background: #111a32;
+            font: 12px 'Inter', sans-serif;
+        }
+
+        .weakness-unit-label select:disabled { opacity: 0.65; }
+
+        .weakness-load-status {
+            min-height: 18px;
+            margin: 10px 0 5px;
+            color: #9aa8ca;
+            font-size: 11px;
+        }
+
+        .weakness-checklist {
+            display: grid;
+            gap: 6px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 2px 3px 4px 0;
+        }
+
+        .weakness-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 11px;
+            border: 1px solid rgba(157, 181, 255, 0.12);
+            border-radius: 9px;
+            background: rgba(157, 181, 255, 0.045);
+            cursor: pointer;
+        }
+
+        .weakness-item:hover {
+            border-color: rgba(104, 225, 255, 0.3);
+            background: rgba(104, 225, 255, 0.065);
+        }
+
+        .weakness-item.subtopic { margin-left: 16px; }
+
+        .weakness-item input {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 16px;
+            margin-top: 1px;
+            accent-color: #68e1ff;
+        }
+
+        .weakness-item-copy {
+            display: grid;
+            gap: 3px;
+        }
+
+        .weakness-item-copy strong {
+            color: #68e1ff;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .weakness-item-copy span {
+            color: #e0e7fb;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .weakness-section-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 21px 0 9px;
+        }
+
+        .weakness-section-heading h3 {
+            color: #eef2ff;
+            font-size: 12px;
+        }
+
+        .weakness-section-heading span {
+            color: #91a1c8;
+            font-size: 10px;
+        }
+
+        .weakness-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .weakness-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 100%;
+            padding: 7px 9px;
+            border: 1px solid rgba(104, 225, 255, 0.2);
+            border-radius: 8px;
+            color: #dce5ff;
+            background: rgba(104, 225, 255, 0.07);
+            font: 11px 'Inter', sans-serif;
+            text-align: left;
+        }
+
+        .weakness-chip:hover {
+            border-color: rgba(255, 137, 154, 0.45);
+            background: rgba(255, 137, 154, 0.1);
+        }
+
+        .weakness-chip-code {
+            color: var(--cyan);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .weakness-chip-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .weakness-chip-remove {
+            color: #ff9aa8;
+            font-size: 16px;
+            line-height: 12px;
+        }
+
+        .weakness-empty {
+            width: 100%;
+            padding: 10px 0;
+            color: #91a1c8;
+            font-size: 11px;
+        }
+
+        .weakness-error {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 137, 154, 0.24);
+            border-radius: 9px;
+            color: #ffc0c8;
+            background: rgba(255, 137, 154, 0.07);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .weakness-error[hidden] { display: none; }
+
+        .weakness-retry-btn {
+            margin-left: 9px;
+            padding: 5px 8px;
+            font-size: 10px;
+        }
+
+        .welcome-weakness-card {
+            display: grid;
+            gap: 8px;
+            max-width: 340px;
+            width: 100%;
+            height: auto;
+            margin: 20px auto 0;
+            padding: 15px;
+            border: 1px solid rgba(104, 225, 255, 0.19);
+            border-radius: 12px;
+            color: inherit;
+            background: rgba(104, 225, 255, 0.055);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .welcome-weakness-card:hover {
+            border-color: rgba(104, 225, 255, 0.42);
+            background: rgba(104, 225, 255, 0.1);
+        }
+
+        .welcome-weakness-card:focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 3px;
+        }
+
+        .welcome-weakness-card > span {
+            color: var(--cyan);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+        }
+
+        .welcome-weakness-card strong {
+            color: #e7ecff;
+            font-size: 13px;
+        }
+
+        .welcome-weakness-card small {
+            color: #9aa8ca;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .welcome-weakness-card .weakness-open-btn {
+            justify-self: start;
+            margin-top: 2px;
+        }
+
+        @media (max-height: 600px) and (min-width: 641px) {
+            body { padding: 8px; }
+            .app { height: 100%; }
+            .header { padding: 9px 16px; }
+            .workspace,
+            .chat-panel,
+            .chat { min-height: 0; }
+            .weakness-toolbar { padding: 9px 14px; }
+            .chat { padding: 10px 14px; }
+            .welcome {
+                margin: 0 auto;
+                padding: 12px 14px;
+            }
+            .welcome-leaf { display: none; }
+            .welcome h2 { margin-bottom: 3px; font-size: 17px; }
+            .welcome p { font-size: 12px; line-height: 1.35; }
+            .welcome-weakness-card {
+                gap: 4px;
+                margin-top: 8px;
+                padding: 8px 10px;
+            }
+            .welcome-weakness-card .weakness-open-btn { padding: 7px 10px; }
+            .input-area { padding: 8px 14px; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 scroll-behavior: auto !important;
@@ -996,11 +1392,27 @@
             <div class="conversation-list" id="conversation-list" aria-live="polite"></div>
         </aside>
         <main class="chat-panel">
+            <section class="weakness-toolbar" aria-label="Biology study focus">
+                <div class="weakness-toolbar-copy">
+                    <span>PERSONAL STUDY PLAN</span>
+                    <strong>Tell your weakness</strong>
+                    <small>Save topics you want to understand better.</small>
+                </div>
+                <button class="weakness-open-btn" id="open-weakness-picker" type="button">
+                    Choose topics <span id="weakness-active-count">0 active</span>
+                </button>
+            </section>
             <div class="chat" id="chat">
                 <div class="welcome">
                     <div class="welcome-leaf">✧</div>
                     <h2>Ready for your next discovery?</h2>
                     <p>Ask any question from your Grade 9 Biology textbook and I will explain it clearly.</p>
+                    <button class="welcome-weakness-card" type="button" data-open-weakness-picker>
+                        <span>PERSONAL STUDY PLAN</span>
+                        <strong>Share your weak areas</strong>
+                        <small>Select the topics you want to understand better.</small>
+                        <span class="weakness-open-btn">Choose topics</span>
+                    </button>
                 </div>
             </div>
             <form class="input-area" id="message-form" autocomplete="off">
@@ -1016,6 +1428,35 @@
     </div>
 
 </div>
+
+<dialog class="weakness-dialog" id="weakness-dialog" aria-labelledby="weakness-title">
+    <div class="weakness-dialog-inner">
+        <div class="weakness-dialog-header">
+            <div>
+                <p class="weakness-eyebrow">YOUR BIOLOGY STUDY PLAN</p>
+                <h2 id="weakness-title">Tell your weakness</h2>
+            </div>
+            <button class="weakness-close" id="close-weakness-picker" type="button" aria-label="Close weakness picker">×</button>
+        </div>
+        <p class="weakness-intro">Choose the topics or subtopics you find challenging. Your changes save automatically, and you can remove them any time.</p>
+        <div class="weakness-dialog-body">
+            <label class="weakness-unit-label" for="weakness-unit-select">
+                Choose a unit
+                <select id="weakness-unit-select" disabled></select>
+            </label>
+            <p class="weakness-load-status" id="weakness-load-status" role="status" aria-live="polite"></p>
+            <div class="weakness-checklist" id="weakness-checklist" aria-label="Topics and subtopics"></div>
+            <section aria-labelledby="weakness-summary-title">
+                <div class="weakness-section-heading">
+                    <h3 id="weakness-summary-title">Active weaknesses</h3>
+                    <span id="weakness-summary-count">0 saved</span>
+                </div>
+                <div class="weakness-summary" id="weakness-summary" aria-live="polite"></div>
+            </section>
+            <div class="weakness-error" id="weakness-error" role="alert" hidden></div>
+        </div>
+    </div>
+</dialog>
 
 <script>
     const app = document.querySelector(".app")
@@ -1033,6 +1474,16 @@
     const accountControls = document.getElementById("account-controls")
     const accountEmail = document.getElementById("account-email")
     const conversationList = document.getElementById("conversation-list")
+    const weaknessDialog = document.getElementById("weakness-dialog")
+    const weaknessUnitSelect = document.getElementById("weakness-unit-select")
+    const weaknessChecklist = document.getElementById("weakness-checklist")
+    const weaknessSummary = document.getElementById("weakness-summary")
+    const weaknessError = document.getElementById("weakness-error")
+    const weaknessLoadStatus = document.getElementById("weakness-load-status")
+    let weaknessUnits = []
+    let activeWeaknesses = new Map()
+    let pendingWeaknessCodes = new Set()
+    let weaknessLoadPromise = null
     let currentConversationId = null
     let authMode = "login"
 
@@ -1167,7 +1618,7 @@
     }
 
     function showWelcome() {
-        chat.innerHTML = `<div class="welcome"><div class="welcome-leaf">🌱</div><h2>Ready to learn</h2><p>Ask any question from your Grade 9 Biology textbook and I will explain it clearly.</p></div>`
+        chat.innerHTML = `<div class="welcome"><div class="welcome-leaf">🌱</div><h2>Ready to learn</h2><p>Ask any question from your Grade 9 Biology textbook and I will explain it clearly.</p><button class="welcome-weakness-card" type="button" data-open-weakness-picker><span>PERSONAL STUDY PLAN</span><strong>Share your weak areas</strong><small>Select the topics you want to understand better.</small><span class="weakness-open-btn">Choose topics</span></button></div>`
     }
 
     function renderConversations(conversations) {
@@ -1255,6 +1706,354 @@
         input.focus()
     })
 
+    function clearWeaknessError() {
+        weaknessError.hidden = true
+        weaknessError.replaceChildren()
+    }
+
+    function showWeaknessError(message, retry) {
+        weaknessError.replaceChildren(document.createTextNode(message))
+        if (retry) {
+            const retryButton = document.createElement("button")
+            retryButton.type = "button"
+            retryButton.className = "weakness-retry-btn"
+            retryButton.textContent = "Retry"
+            retryButton.addEventListener("click", retry, { once: true })
+            weaknessError.appendChild(retryButton)
+        }
+        weaknessError.hidden = false
+    }
+
+    function findWeakness(code) {
+        for (const unit of weaknessUnits) {
+            const item = unit.items.find(topic => topic.code === code)
+            if (item) return { ...item, unit_code: unit.unit_code }
+        }
+        return null
+    }
+
+    function renderWeaknessSummary() {
+        const items = [...activeWeaknesses.values()]
+        weaknessSummary.replaceChildren()
+        document.getElementById("weakness-active-count").textContent = `${items.length} active`
+        document.getElementById("weakness-summary-count").textContent = `${items.length} saved`
+
+        if (!items.length) {
+            const empty = document.createElement("p")
+            empty.className = "weakness-empty"
+            empty.textContent = "No weak areas saved yet. Select a topic above to add one."
+            weaknessSummary.appendChild(empty)
+            return
+        }
+
+        for (const item of items) {
+            const chip = document.createElement("button")
+            chip.type = "button"
+            chip.className = "weakness-chip"
+            chip.title = `Remove ${item.code}: ${item.title}`
+            chip.setAttribute("aria-label", `Remove ${item.code}: ${item.title} from active weaknesses`)
+
+            const code = document.createElement("span")
+            code.className = "weakness-chip-code"
+            code.textContent = item.code
+            const title = document.createElement("span")
+            title.className = "weakness-chip-title"
+            title.textContent = item.title
+            const remove = document.createElement("span")
+            remove.className = "weakness-chip-remove"
+            remove.setAttribute("aria-hidden", "true")
+            remove.textContent = "×"
+
+            chip.append(code, title, remove)
+            chip.addEventListener("click", () => saveWeakness(item, false))
+            weaknessSummary.appendChild(chip)
+        }
+    }
+
+    function renderWeaknessChecklist() {
+        weaknessChecklist.replaceChildren()
+        const unit = weaknessUnits.find(item => item.unit_code === weaknessUnitSelect.value)
+        if (!unit) {
+            const empty = document.createElement("p")
+            empty.className = "weakness-empty"
+            empty.textContent = weaknessUnits.length ? "Choose a unit to see its topics." : "No curriculum topics are available."
+            weaknessChecklist.appendChild(empty)
+            return
+        }
+
+        for (const item of unit.items) {
+            const label = document.createElement("label")
+            label.className = `weakness-item${item.code.split(".").length > 2 ? " subtopic" : ""}`
+            const checkbox = document.createElement("input")
+            checkbox.type = "checkbox"
+            checkbox.dataset.weaknessCode = item.code
+            checkbox.checked = activeWeaknesses.has(item.code)
+            checkbox.disabled = pendingWeaknessCodes.has(item.code)
+
+            const copy = document.createElement("span")
+            copy.className = "weakness-item-copy"
+            const code = document.createElement("strong")
+            code.textContent = item.code
+            const title = document.createElement("span")
+            title.textContent = item.title
+            copy.append(code, title)
+            label.append(checkbox, copy)
+            weaknessChecklist.appendChild(label)
+        }
+    }
+
+    function renderWeaknesses() {
+        renderWeaknessChecklist()
+        renderWeaknessSummary()
+    }
+
+    async function loadWeaknessData() {
+        if (weaknessLoadPromise) return weaknessLoadPromise
+        clearWeaknessError()
+        weaknessUnitSelect.disabled = true
+        weaknessLoadStatus.textContent = "Loading curriculum and saved weaknesses..."
+        weaknessLoadPromise = (async () => {
+            try {
+                const [curriculumResponse, activeResponse] = await Promise.all([
+                    fetchWithAuth("/curriculum"),
+                    fetchWithAuth("/weak-areas")
+                ])
+                if (!curriculumResponse.ok) throw new Error(await responseMessage(curriculumResponse))
+                if (!activeResponse.ok) throw new Error(await responseMessage(activeResponse))
+                const [curriculum, saved] = await Promise.all([
+                    curriculumResponse.json(),
+                    activeResponse.json()
+                ])
+                if (!Array.isArray(curriculum) || !Array.isArray(saved.items) || !Array.isArray(saved.active_codes)) {
+                    throw new Error("The weak areas API returned an unexpected response.")
+                }
+
+                const selectedUnitCode = weaknessUnitSelect.value
+                weaknessUnits = curriculum
+                activeWeaknesses = new Map(saved.items.map(item => [item.code, item]))
+                for (const code of saved.active_codes) {
+                    if (!activeWeaknesses.has(code)) {
+                        const item = findWeakness(code)
+                        if (item) activeWeaknesses.set(code, item)
+                    }
+                }
+                weaknessUnitSelect.replaceChildren()
+                for (const unit of weaknessUnits) {
+                    const option = document.createElement("option")
+                    option.value = unit.unit_code
+                    option.textContent = unit.unit_title
+                    weaknessUnitSelect.appendChild(option)
+                }
+                if (weaknessUnits.length) {
+                    const hasSelectedUnit = weaknessUnits.some(unit => unit.unit_code === selectedUnitCode)
+                    weaknessUnitSelect.value = hasSelectedUnit ? selectedUnitCode : weaknessUnits[0].unit_code
+                }
+                weaknessUnitSelect.disabled = !weaknessUnits.length
+                weaknessLoadStatus.textContent = weaknessUnits.length ? "" : "The curriculum is currently empty."
+                renderWeaknesses()
+            } catch (error) {
+                weaknessLoadStatus.textContent = ""
+                showWeaknessError(error.message || "Could not load weak areas.", loadWeaknessData)
+            } finally {
+                weaknessLoadPromise = null
+            }
+        })()
+        return weaknessLoadPromise
+    }
+
+    async function saveWeakness(item, checked) {
+        const wasActive = activeWeaknesses.has(item.code)
+        if (checked) activeWeaknesses.set(item.code, item)
+        else activeWeaknesses.delete(item.code)
+        pendingWeaknessCodes.add(item.code)
+        clearWeaknessError()
+        renderWeaknesses()
+
+        try {
+            const response = await fetchWithAuth("/weak-areas/toggle", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    unit_code: item.unit_code,
+                    code: item.code,
+                    title: item.title,
+                    checked
+                })
+            })
+            if (!response.ok) throw new Error(await responseMessage(response))
+            const result = await response.json()
+            if (result.code !== item.code || result.status !== (checked ? "active" : "inactive")) {
+                throw new Error("The weak areas API returned an unexpected response.")
+            }
+        } catch (error) {
+            if (wasActive) activeWeaknesses.set(item.code, item)
+            else activeWeaknesses.delete(item.code)
+            showWeaknessError(
+                `${error.message || "Could not save this change."} Your selection was reverted.`,
+                () => saveWeakness(item, checked)
+            )
+        } finally {
+            pendingWeaknessCodes.delete(item.code)
+            renderWeaknesses()
+        }
+    }
+
+    function openWeaknessPicker(event) {
+        if (event) {
+            event.preventDefault()
+            event.stopPropagation()
+        }
+        if (!weaknessDialog.open) {
+            if (typeof weaknessDialog.showModal === "function") weaknessDialog.showModal()
+            else weaknessDialog.setAttribute("open", "")
+        }
+        loadWeaknessData()
+    }
+
+    document.getElementById("open-weakness-picker").addEventListener("click", openWeaknessPicker)
+    document.addEventListener("click", event => {
+        const trigger = event.target instanceof Element
+            ? event.target.closest("[data-open-weakness-picker]")
+            : null
+        if (trigger) openWeaknessPicker(event)
+    })
+    document.getElementById("close-weakness-picker").addEventListener("click", () => weaknessDialog.close())
+    weaknessUnitSelect.addEventListener("change", renderWeaknessChecklist)
+    weaknessChecklist.addEventListener("change", event => {
+        const checkbox = event.target
+        if (!(checkbox instanceof HTMLInputElement) || !checkbox.dataset.weaknessCode) return
+        const item = findWeakness(checkbox.dataset.weaknessCode)
+        if (item) saveWeakness(item, checkbox.checked)
+    })
+
+    function appendInlineFormatting(parent, text) {
+        const pattern = /(\*\*[^*]+\*\*|`[^`]+`)/g
+        let lastIndex = 0
+        for (const match of text.matchAll(pattern)) {
+            if (match.index > lastIndex) {
+                parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)))
+            }
+            const value = match[0]
+            if (value.startsWith("**")) {
+                const strong = document.createElement("strong")
+                strong.textContent = value.slice(2, -2)
+                parent.appendChild(strong)
+            } else {
+                const code = document.createElement("code")
+                code.textContent = value.slice(1, -1)
+                parent.appendChild(code)
+            }
+            lastIndex = match.index + value.length
+        }
+        if (lastIndex < text.length) {
+            parent.appendChild(document.createTextNode(text.slice(lastIndex)))
+        }
+    }
+
+    function renderBotMarkdown(bubble, markdown) {
+        bubble.replaceChildren()
+        const lines = String(markdown || "").replace(/\r/g, "").split("\n")
+        let list = null
+        let listType = null
+        let paragraph = null
+        let inCodeBlock = false
+        let codeLines = []
+
+        const flushParagraph = () => {
+            if (paragraph) {
+                bubble.appendChild(paragraph)
+                paragraph = null
+            }
+        }
+        const flushList = () => {
+            if (list) {
+                bubble.appendChild(list)
+                list = null
+                listType = null
+            }
+        }
+
+        for (const line of lines) {
+            if (line.trim().startsWith("```")) {
+                flushParagraph()
+                flushList()
+                if (inCodeBlock) {
+                    const pre = document.createElement("pre")
+                    const code = document.createElement("code")
+                    code.textContent = codeLines.join("\n")
+                    pre.appendChild(code)
+                    bubble.appendChild(pre)
+                    codeLines = []
+                }
+                inCodeBlock = !inCodeBlock
+                continue
+            }
+            if (inCodeBlock) {
+                codeLines.push(line)
+                continue
+            }
+
+            const heading = line.match(/^(#{1,3})\s+(.+)$/)
+            if (heading) {
+                flushParagraph()
+                flushList()
+                const element = document.createElement(`h${heading[1].length}`)
+                appendInlineFormatting(element, heading[2])
+                bubble.appendChild(element)
+                continue
+            }
+
+            const bullet = line.match(/^[-*]\s+(.+)$/)
+            if (bullet) {
+                flushParagraph()
+                if (listType !== "ul") {
+                    flushList()
+                    list = document.createElement("ul")
+                    listType = "ul"
+                }
+                const item = document.createElement("li")
+                appendInlineFormatting(item, bullet[1])
+                list.appendChild(item)
+                continue
+            }
+
+            const ordered = line.match(/^\d+[.)]\s+(.+)$/)
+            if (ordered) {
+                flushParagraph()
+                if (listType !== "ol") {
+                    flushList()
+                    list = document.createElement("ol")
+                    listType = "ol"
+                }
+                const item = document.createElement("li")
+                appendInlineFormatting(item, ordered[1])
+                list.appendChild(item)
+                continue
+            }
+
+            flushList()
+            if (!line.trim()) {
+                flushParagraph()
+            } else {
+                if (!paragraph) {
+                    paragraph = document.createElement("p")
+                } else {
+                    paragraph.appendChild(document.createTextNode(" "))
+                }
+                appendInlineFormatting(paragraph, line.trim())
+            }
+        }
+        flushParagraph()
+        flushList()
+        if (inCodeBlock && codeLines.length) {
+            const pre = document.createElement("pre")
+            const code = document.createElement("code")
+            code.textContent = codeLines.join("\n")
+            pre.appendChild(code)
+            bubble.appendChild(pre)
+        }
+    }
+
     function addMessage(text, role) {
         const welcome = document.querySelector(".welcome")
         if (welcome) welcome.remove()
@@ -1268,7 +2067,8 @@
 
         const bubble  = document.createElement("div")
         bubble.className = "bubble"
-        bubble.textContent = text
+        if (role === "bot") renderBotMarkdown(bubble, text)
+        else bubble.textContent = text
 
         msg.appendChild(avatar)
         msg.appendChild(bubble)
@@ -1325,7 +2125,7 @@
                     responseBubble.textContent = eventData.content
                 } else if (eventType === "token") {
                     answer += eventData.content
-                    responseBubble.textContent = answer
+                    renderBotMarkdown(responseBubble, answer)
                 }
                 chat.scrollTop = chat.scrollHeight
             }
@@ -1342,7 +2142,8 @@
                 if (done) break
             }
             if (buffer.trim()) processEvent(buffer)
-            responseBubble.textContent = answer || "I couldn't get an answer. Please try again."
+            if (answer) renderBotMarkdown(responseBubble, answer)
+            else responseBubble.textContent = "I couldn't get an answer. Please try again."
         } catch (error) {
             responseBubble.textContent = error.message || "Something went wrong. Please try again."
         }

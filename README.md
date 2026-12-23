@@ -27,6 +27,8 @@ authentication routines must be provided outside this repository.
 ## Features
 
 - Browser-based sign-in, registration, conversation list, and chat UI.
+- Learning dashboard with Curriculum, Quiz, and Weak Areas cards plus a floating
+  chatbot launcher.
 - Access and refresh tokens, password hashing, and login-attempt locking.
 - Per-user conversations and message history stored in PostgreSQL.
 - Server-sent events (SSE) for status updates and streamed answer tokens.
@@ -308,17 +310,29 @@ The following commands use PowerShell from the repository root.
 
    Keep the Ollama service running while the application is running.
 
-5. Start the API and browser UI:
+5. Build the React frontend when using the sibling frontend project:
+
+   ```powershell
+   Push-Location ..\orbit-bioloy-tutor_front_end
+   npm run build
+   Pop-Location
+   ```
+
+   The backend can also use a custom built frontend directory by setting
+   `FRONTEND_DIST` to its absolute path.
+
+6. Start the API and browser UI:
 
    ```powershell
    python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
    ```
 
-6. Open [http://127.0.0.1:8000](http://127.0.0.1:8000). FastAPI's interactive
+7. Open [http://127.0.0.1:8000](http://127.0.0.1:8000). FastAPI's interactive
    API documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
-The root endpoint serves `front-end/dist/index.html` if that built frontend
-exists; otherwise, it serves `ui/index.html`.
+The root endpoint serves the built frontend selected by `FRONTEND_DIST`, then
+`front-end/dist`, then the sibling `orbit-bioloy-tutor_front_end/dist` when
+available. It falls back to `ui/index.html` if no built frontend is found.
 
 ## HTTP API
 
@@ -337,6 +351,12 @@ routes require an `Authorization: Bearer <access-token>` header.
 | `DELETE` | `/conversations/{conversation_id}` | Delete one of the user's conversations | Yes |
 | `GET` | `/conversations/{conversation_id}/messages` | Read messages in one of the user's conversations | Yes |
 | `POST` | `/conversations/{conversation_id}/messages` | Save a question and stream the assistant reply | Yes |
+| `GET` | `/curriculum` | List Grade 9 Biology units and topics | No |
+| `GET` | `/weak-areas` | List the signed-in user's active weak areas | Yes |
+| `POST` | `/weak-areas/toggle` | Activate or deactivate a weak area for the signed-in user | Yes |
+
+Weak-area records are associated with the authenticated user's account. The
+API derives the owner from the access token; clients do not send a student ID.
 
 Example request bodies:
 

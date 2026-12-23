@@ -16,7 +16,7 @@ deepseek_api_key = os.getenv("DEEPSEEK_API_KEY")
 #     response: str
 
 llm_main = ChatGroq(api_key=groq_api_key,
-               model="openai/gpt-oss-120b",
+               model="openai/gpt-oss-20b",
                timeout=15,
                max_retries=1)
 backup_1 = ChatGoogleGenerativeAI(
@@ -28,7 +28,7 @@ backup_1 = ChatGoogleGenerativeAI(
 #backup_2 = init_chat_model("deepseek:deepseek-flash",timeout=15, max_retries=1)
 backup_2 = ChatOpenAI(
     api_key=os.getenv("OPEN_ROUTER_API_KEY"),
-    model="nvidia/nemotron-3.5-lightning:free",
+    model="openai/gpt-oss-20b",
     base_url="https://openrouter.ai/api/v1", 
     timeout=15, 
     max_retries=1
@@ -36,3 +36,12 @@ backup_2 = ChatOpenAI(
 )
 #print(backup_2.invoke("say hi").content)
 llm = llm_main.with_fallbacks([backup_1, backup_2])
+# llm = ChatOpenAI(
+#     model="google/gemma-4-31B-it",
+#     api_key=os.getenv("VLLM_API_KEY"),
+#     #base_url=os.getenv("VLLM_API"),
+#     base_url=os.getenv("VLLM_API").rstrip("/").removesuffix("/chat/completions")
+# )
+
+# result = llm.invoke("what is a cell?").content
+# print(result)

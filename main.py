@@ -113,6 +113,7 @@ import sys
 import os
 from dotenv import load_dotenv
 from routers.ai_conversation import router as conversation_router
+from services.weak_areas import router as weak_areas_router
 from limiter import limiter
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
@@ -136,8 +137,16 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 app.include_router(auth_router)
 app.include_router(conversation_router)
+app.include_router(weak_areas_router)
 
-frontend_dist = Path(__file__).resolve().parent / "front-end" / "dist"
+app_root = Path(__file__).resolve().parent
+frontend_dist = Path(os.getenv("FRONTEND_DIST") or app_root / "front-end" / "dist")
+if not frontend_dist.is_absolute():
+    frontend_dist = app_root / frontend_dist
+if not (frontend_dist / "index.html").is_file():
+    sibling_frontend_dist = app_root.parent / "orbit-bioloy-tutor_front_end" / "dist"
+    if (sibling_frontend_dist / "index.html").is_file():
+        frontend_dist = sibling_frontend_dist
 if (frontend_dist / "assets").is_dir():
     app.mount(
         "/assets",

@@ -10,7 +10,7 @@ from langchain_core.prompts import ChatPromptTemplate
 # from langchain_community.embeddings import OllamaEmbeddings
 import os
 from langchain_ollama import OllamaEmbeddings
-from langchain_chroma import Chroma
+from langchain_chroma import Chroma #elastic search
 from langchain_experimental.text_splitter import SemanticChunker
 #from sentence_transformers import CrossEncoder
 from flashrank import Ranker, RerankRequest
@@ -104,6 +104,7 @@ The input has a conversation summary, recent messages, and the student's latest 
 Write 3 specific search queries for the latest request.
 Replace words like "it", "that", "they" with the real topic from the conversation.
 Ignore greetings and small talk.
+Do not surround queries with quotation marks; return plain search phrases.
 Return only a numbered list, nothing else."""),
 ("human", "{query}")
 ])
@@ -116,7 +117,11 @@ def sub_querries_web(query:str):
             result = chain.invoke({"query": query})
             #print(result)
             lines = [line.strip() for line in result.strip().split("\n") if line.strip()]
-            sub_queries = [line.split(". ", 1)[-1].strip().strip('"') for line in lines if line[0].isdigit()]
+            sub_queries = [
+                line.split(". ", 1)[-1].strip().strip("\"'\u201c\u201d\u2018\u2019")
+                for line in lines
+                if line[0].isdigit()
+            ]
             #sub_queries = [line.split(". ", 1)[-1] for line in lines if line[0].isdigit()]
             # print("RAW LLM*************:", repr(result))
             # print("PARSED:****************", sub_queries)
@@ -172,6 +177,7 @@ def reranked(query, top20):
 def final_chunk(query):
   top20 = transform_and_retrieve(query)
   reranked_result= reranked(query, top20)
+  print(reranked_result)
   return reranked_result 
 # query = "this osmosis thing and diffusion is complicated what even is it?"
 # results = transform_and_retrieve(query)

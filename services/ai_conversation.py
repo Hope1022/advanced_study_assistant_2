@@ -134,10 +134,25 @@ async def create_message(
     )
 
     history = [dict(m) for m in previous]
+    rows = await db.fetch(
+        """
+        SELECT unit_code, code, title, updated_at
+        FROM weak_areas
+        WHERE user_id = $1 AND status = 'active'
+        ORDER BY unit_code, code
+        """,
+        user_id,
+    )
 
+    active_weak_areas: list[dict] = [dict(row) for row in rows]
+
+    # Optional: simple grouping for a cleaner LLM prompt
+    by_unit: dict[str, list[str]] = {}
+    for item in active_weak_areas:
+        by_unit.setdefault(item["unit_code"], []).append(f'{item["code"]} {item["title"]}')
     async def stream_response() -> AsyncIterator[str]:
         response_parts = []
-        async for event_type, event_content in run_agent(content, history):
+        async for event_type, event_content in run_agent(content, history,active_weak_areas):
             if event_type == "token":
                 response_parts.append(event_content)
             yield (
