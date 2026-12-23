@@ -5,4 +5,4 @@ class AgentState(TypedDict):
     history: list[dict]
     route: str
     response: str
-    
+    weak_areas: list[dict]

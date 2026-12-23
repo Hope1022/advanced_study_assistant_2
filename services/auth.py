@@ -29,7 +29,7 @@ async def register_user(
 
     try:
         new_user_id = await db.fetchval(
-            "SELECT register_user($1, $2)",
+            "SELECT register_user($1::varchar, $2::varchar)",
             data.email,
             password_hash,
         )

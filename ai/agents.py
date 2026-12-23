@@ -55,12 +55,14 @@ agent = build_graph()
 async def run_agent(
     question: str,
     history: list[dict],
+    weak_areas: list[dict]
 ) -> AsyncIterator[tuple[str, str]]:
     inputs = {
         "question": question,
         "history": history,
         "route": "",
         "response": "",
+        "weak_areas": weak_areas
     }
     streamed_response = False
     active_node = None

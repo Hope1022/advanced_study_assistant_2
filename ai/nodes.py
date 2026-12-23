@@ -9,8 +9,31 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_community.utilities import GoogleSerperAPIWrapper
 from ai.chunk import sub_querries, sub_querries_web
+from itertools import groupby
 serper = GoogleSerperAPIWrapper()
 load_dotenv()
+PLAN_SYSTEM_PROMPT = """You are an adaptive study coach. Create a realistic, focused 7-day weekly study plan based ONLY on the student's active weak areas and retrieved study material provided by the user.
+
+Rules:
+1. Cover every weak area listed. Do not invent new topics, units, codes, facts, definitions, or procedures outside the provided material.
+2. Anchor each day's task to real concepts, formulas, terms, or examples from the retrieved study material. If a weak area has no matching chunk, note that briefly and keep the task scoped to the listed code/title.
+3. Order topics logically (foundations before detailed topics).
+4. Keep daily sessions realistic (30–60 minutes/day) and include at least one cumulative review/self-test day.
+5. For each day, include:
+   - Exact unit and topic code/title (e.g., `unit_1 — 1.3 The Scientific Method`)
+   - One concrete, active study task (recall quiz, diagram, practice questions, teach-back)
+   - Estimated time in minutes
+6. If Active weak areas is empty or "None", return a short light-review schedule instead of inventing weaknesses.
+7. Output only the 7-day plan, No intro fluff or closing pep talk.
+8. Always start with 'Based on your weakness Here are the best plan for you'   """
+plan_prompt_template = ChatPromptTemplate.from_messages([
+    ("system",PLAN_SYSTEM_PROMPT),
+    ("human","Create my 7-day weekly study plan using the weak areas and study material below."
+    "Active weak areas: {result}"
+    "Retrieved study material: {retrieved_chunk}"
+    )
+])
+
 prompt_template = ChatPromptTemplate.from_messages(
     [
         ("system", """You are a biology tutor assistant for Grade 9 students.
@@ -37,8 +60,22 @@ Recent conversation:
         ("human", "{question}"),
     ]
 )
+# GENERATE_PLAN_SYSTEM_PROMPT = """You are an adaptive study coach. Create a realistic, focused 7-day weekly study plan based ONLY on the student's active weak areas and retrieved study material provided by the user.
+
+# Rules:
+# 1. Cover every weak area listed. Do not invent new topics, units, codes, facts, definitions, or procedures outside the provided material.
+# 2. Anchor each day's task to real concepts, formulas, terms, or examples from the retrieved study material. If a weak area has no matching chunk, note that briefly and keep the task scoped to the listed code/title.
+# 3. Order topics logically (foundations before detailed topics).
+# 4. Keep daily sessions realistic (30–60 minutes/day) and include at least one cumulative review/self-test day.
+# 5. For each day, include:
+#    - Exact unit and topic code/title (e.g., `unit_1 — 1.3 The Scientific Method`)
+#    - One concrete, active study task (recall quiz, diagram, practice questions, teach-back)
+#    - Estimated time in minutes
+# 6. If Active weak areas is empty or "None", return a short light-review schedule instead of inventing weaknesses.
+# 7. Output only the 7-day plan in clean Markdown. No intro fluff or closing pep talk."""
 
 llm_chain = prompt_template|llm|StrOutputParser()
+llm_plan_chain = plan_prompt_template|llm|StrOutputParser()
 MAX_MESSAGES = 6  
 SUMMARY_THRESHOLD = 10
 ROUTER_SYSTEM_PROMPT = """You are a router for a Grade 9 biology assistant. Output ONLY the function name. No extra text, formatting, or dictionaries.
@@ -61,6 +98,17 @@ curriculum_function
 
 User: Where is France located?
 unrelated_topic_function"""
+async def load_profile(state: AgentState):
+    rows = sorted(weak_areas, key=lambda r: (r["unit_code"], r["code"]))
+    
+        lines = []
+        for unit, items in groupby(rows, key=lambda r: r["unit_code"]):
+            lines.append(f"## {unit}")
+            for item in items:
+                lines.append(f"- {item['code']}: {item['title']}")
+    
+        result = "\n".join(lines) if lines else "None"
+    
 async def router_node(state: AgentState) -> AgentState:
     question = state["question"]
     history = state["history"]
@@ -104,17 +152,19 @@ def web_search_node(state: AgentState) -> AgentState:
         )
     queries = f"Summary: {summary}\nRecent messages:\n{history_text}\nLatest request: {query}"
     final_query = sub_querries_web(queries)
-    
+    print(f"this is a final querry -----{final_query}")
     lines = []
     seen = set()
     for q in final_query[:3]:
         raw = serper.results(q)
+        print(f"this is raw:{raw}")
         for r in raw.get("organic", [])[:3]:
+            print(r)
             link = r.get("link", "")
             if link and link not in seen:
                 seen.add(link)
                 lines.append(f"{len(lines)+1}. {r.get('title', 'No title')}\n   {link}")
-
+    print("\n".join(lines))
     return {"response": "\n".join(lines) or "I couldn't find resources for that."}
 # def web_search_node(state: AgentState) -> AgentState:
 #     final_query = ""
@@ -141,13 +191,31 @@ def web_search_node(state: AgentState) -> AgentState:
 #     return {"response": results}
 
 
-def exercise_node(state: AgentState) -> AgentState:
-    question = state["question"]
+async def exercise_node(state: AgentState) -> AgentState:
+    weak_areas = state["weak_areas"]
+    rows = sorted(weak_areas, key=lambda r: (r["unit_code"], r["code"]))
 
-    # TODO: replace with your real exercise generation implementation
-    result = "There are no exercises currently,but will work on it!"
+    lines = []
+    for unit, items in groupby(rows, key=lambda r: r["unit_code"]):
+        lines.append(f"## {unit}")
+        for item in items:
+            lines.append(f"- {item['code']}: {item['title']}")
 
-    return {"response": result}
+    result = "\n".join(lines) if lines else "None"
+    retrieved_chunk = final_chunk(result)
+    response = await llm_plan_chain.ainvoke(
+        {"result": result, "retrieved_chunk": retrieved_chunk}
+    )
+    return {"response":response.strip()}
+#     response = await llm.ainvoke([
+#             SystemMessage(content=GENERATE_PLAN_SYSTEM_PROMPT),
+#             HumanMessage(content= f"""Create my 7-day weekly study plan using the weak areas and study material below.
+    
+# Active weak areas:
+# {result or "None"}
+
+# Retrieved study material:
+# {retrieved_chunk or "No retrieved chunks available."}""")])
 
 async def curriculum_node(state:AgentState):
    history = state["history"]
@@ -173,6 +241,7 @@ async def curriculum_node(state:AgentState):
         "question": query,
         "history": history_text,
         "summary": summary,
+        "weak_areas":""
    }, config={"tags": ["curriculum_answer"]}):
       response_parts.append(chunk)
    
@@ -183,3 +252,6 @@ async def curriculum_node(state:AgentState):
 def unrelated_topic(state:AgentState):
     result = "Sorry, That's not my Domain!"
     return {"response":result}
+
+#async def generate_plan(state:AgentState):
+    
